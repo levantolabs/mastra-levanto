@@ -1,0 +1,57 @@
+{
+  "name": "@levanto/mastra",
+  "version": "0.1.0",
+  "description": "Mastra output processor that checks a streamed reply with Levanto Sage and stops it when an answer flips.",
+  "license": "MIT",
+  "author": "Levanto",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/levantolabs/mastra-levanto.git"
+  },
+  "homepage": "https://docs.levanto.ai/integrations/mastra",
+  "keywords": [
+    "mastra",
+    "levanto",
+    "sage",
+    "guardrail",
+    "streaming",
+    "processor"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "test:live": "node test/live.ts"
+  },
+  "peerDependencies": {
+    "@mastra/core": ">=1.20.0 <2.0.0"
+  },
+  "devDependencies": {
+    "@ai-sdk/openai": "4.0.125",
+    "@mastra/core": "1.86.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0",
+    "zod": "^4.6.7"
+  }
+}
